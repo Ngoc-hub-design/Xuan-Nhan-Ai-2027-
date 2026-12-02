@@ -244,10 +244,66 @@
       border-bottom:none;
     }
 
+    /* DÒNG TÊN VÀ TAG CHỨC VỤ */
+
+    .member-name-row {
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
     .member-name {
       color:#7e2342;
       font-size:17px;
       font-weight:800;
+    }
+
+    /* TAG CHỨC VỤ */
+
+    .role-tag {
+      display:inline-flex;
+      align-items:center;
+      padding:4px 10px;
+      border-radius:999px;
+      font-family:Arial,sans-serif;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:.04em;
+      line-height:1.3;
+      white-space:nowrap;
+    }
+
+    /* TRƯỞNG BAN */
+
+    .role-tag-leader {
+      color:#9b244b;
+      background:#ffe0eb;
+      border:1px solid #e99ab5;
+    }
+
+    /* TRƯỞNG NHÓM GÂY QUỸ */
+
+    .role-tag-fundraising {
+      color:#895315;
+      background:#fff0c9;
+      border:1px solid #e6c16d;
+    }
+
+    /* PHÓ BAN */
+
+    .role-tag-deputy {
+      color:#8b4770;
+      background:#f7e5f2;
+      border:1px solid #d9a9cb;
+    }
+
+    /* PHỤ TRÁCH BAN */
+
+    .role-tag-in-charge {
+      color:#805b16;
+      background:#fff2c9;
+      border:1px solid #dfc16e;
     }
 
     .member-detail {
@@ -764,25 +820,67 @@
         getGroup(currentSoldier);
     }
 
-    // TẠO DÒNG THÀNH VIÊN
+    // TẠO DÒNG THÀNH VIÊN VÀ TAG CHỨC VỤ
 
     function createMemberElement(soldier, position) {
       const item = document.createElement("div");
       item.className = "member-item";
 
-      const name = document.createElement("div");
+      // DÒNG TÊN VÀ TAG CHỨC VỤ
+
+      const nameRow = document.createElement("div");
+      nameRow.className = "member-name-row";
+
+      const name = document.createElement("span");
       name.className = "member-name";
       name.textContent = soldier.name || "Chưa cập nhật";
+
+      nameRow.appendChild(name);
+
+      // XÁC ĐỊNH CHỨC VỤ
+
+      const normalizedPosition = String(position || "").toLowerCase();
+
+      let tagText = "";
+      let tagClass = "";
+
+      if (normalizedPosition.includes("trưởng nhóm gây quỹ")) {
+        tagText = "TRƯỞNG NHÓM";
+        tagClass = "role-tag-fundraising";
+      } else if (normalizedPosition.includes("phụ trách ban")) {
+        tagText = "PHỤ TRÁCH BAN";
+        tagClass = "role-tag-in-charge";
+      } else if (normalizedPosition.includes("trưởng ban")) {
+        tagText = "TRƯỞNG BAN";
+        tagClass = "role-tag-leader";
+      } else if (normalizedPosition.includes("phó ban")) {
+        tagText = "PHÓ BAN";
+        tagClass = "role-tag-deputy";
+      }
+
+      // TẠO TAG NẾU CÓ CHỨC VỤ
+
+      if (tagText) {
+        const tag = document.createElement("span");
+        tag.className = "role-tag " + tagClass;
+        tag.textContent = tagText;
+
+        nameRow.appendChild(tag);
+      }
+
+      // THÔNG TIN CHỨC VỤ BÊN DƯỚI TÊN
 
       const detail = document.createElement("div");
       detail.className = "member-detail";
       detail.textContent = position;
 
+      // MÃ CHIẾN SĨ
+
       const code = document.createElement("div");
       code.className = "member-code";
       code.textContent = soldier.id || "";
 
-      item.appendChild(name);
+      item.appendChild(nameRow);
       item.appendChild(detail);
       item.appendChild(code);
 
