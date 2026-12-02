@@ -1,11 +1,10 @@
-
 {
   "soldiers": [
     {
       "id": "XNA001",
       "name": "Phạm Thị Lam Giang",
       "role": "Đội trưởng",
-      "department": "Nào cũng làm được",
+      "department": "Full skin",
       "fundraising": "Vượt KPI",
       "fundraising_position": "Trưởng nhóm gây quỹ",
       "department_position": "Đội trưởng"
@@ -26,7 +25,7 @@
       "department": "Hậu cần",
       "fundraising": "Vượt KPI",
       "fundraising_position": "Thành viên nhóm gây quỹ",
-      "department_position": "Trưởng ban"
+      "department_position": "Trưởng ban Hậu cần"
     },
     {
       "id": "XNA004",
@@ -44,25 +43,376 @@
       "department": "Truyền thông",
       "fundraising": "Vượt KPI",
       "fundraising_position": "Thành viên nhóm gây quỹ",
-      "department_position": "Trưởng ban"
-   },
+      "department_position": "Trưởng ban Truyền thông"
+    },
+
     {
       "id": "XNA006",
-      "name": "Đỗ Anh Duy",
+      "name": "Tống Thùy Linh",
       "role": "Chiến sĩ",
       "department": "Văn nghệ",
       "fundraising": "Nhóm 1",
       "fundraising_position": "Thành viên nhóm gây quỹ",
-      "department_position": "Trưởng ban" 
+      "department_position": "Thành viên ban"
     },
     {
       "id": "XNA007",
+      "name": "Lưu Vĩ Hùng",
+      "role": "Chiến sĩ",
+      "department": "Truyền thông",
+      "fundraising": "Nhóm 1",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA008",
+      "name": "Lê Gia Nghĩa",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 1",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Trưởng ban"
+    },
+    {
+      "id": "XNA09",
+      "name": "Trần Hoàng Duy Bảo",
+      "role": "Chiến sĩ",
+      "department": "Hậu cần",
+      "fundraising": "Nhóm 1",
+      "fundraising_position": "Trưởng nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA010",
+      "name": "Nguyễn Tiểu Bình",
+      "role": "Chiến sĩ",
+      "department": "Truyền thông",
+      "fundraising": "Nhóm 1",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Phó ban Truyền thông"
+    },
+    {
+      "id": "XNA011",
+      "name": "Lê Thục Nhật Đoan",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 1",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA012",
+      "name": "Dương Ngọc Đức",
+      "role": "Chiến sĩ",
+      "department": "Truyền thông",
+      "fundraising": "Nhóm 1",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA013",
+      "name": "Đặng Phương Anh",
+      "role": "Chiến sĩ",
+      "department": "Truyền thông",
+      "fundraising": "Nhóm 1",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA014",
+      "name": "Phan Ngọc Phương Vy",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 1",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA015",
+      "name": "Trần Thái Sơn",
+      "role": "Chiến sĩ",
+      "department": "Hậu cần",
+      "fundraising": "Nhóm 1",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+
+    {
+      "id": "XNA016",
+      "name": "Phạm Tống Phương Linh",
+      "role": "Chiến sĩ",
+      "department": "Hậu cần",
+      "fundraising": "Nhóm 2",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA017",
       "name": "Đặng Hữu Nguyên",
       "role": "Chiến sĩ",
       "department": "Dạy học",
-      "fundraising": "Nhóm 1",
+      "fundraising": "Nhóm 2",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA018",
+      "name": "Nguyễn Trọng Văn",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 2",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA019",
+      "name": "Đỗ Tuấn Đạt",
+      "role": "Chiến sĩ",
+      "department": "Dạy học",
+      "fundraising": "Nhóm 2",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA020",
+      "name": "Lương Trà My",
+      "role": "Chiến sĩ",
+      "department": "Truyền thông",
+      "fundraising": "Nhóm 2",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA021",
+      "name": "Nguyễn Hoàng Trúc Linh",
+      "role": "Chiến sĩ",
+      "department": "Dạy học",
+      "fundraising": "Nhóm 2",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Trưởng ban"
+    },
+    {
+      "id": "XNA022",
+      "name": "Lê Bảo Phúc",
+      "role": "Chiến sĩ",
+      "department": "Hậu cần",
+      "fundraising": "Nhóm 2",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Phó ban Hậu cần"
+    },
+    {
+      "id": "XNA023",
+      "name": "Nguyễn Đoàn Thùy Nữ",
+      "role": "Chiến sĩ",
+      "department": "Dạy học",
+      "fundraising": "Nhóm 2",
       "fundraising_position": "Trưởng nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA024",
+      "name": "Hồ Nguyễn Thảo Nghi",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 2",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA025",
+      "name": "Đỗ Nguyễn Gia Hân",
+      "role": "Chiến sĩ",
+      "department": "Dạy học",
+      "fundraising": "Nhóm 2",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+
+    {
+      "id": "XNA026",
+      "name": "Nguyễn Thị Như Ý",
+      "role": "Chiến sĩ",
+      "department": "Truyền thông",
+      "fundraising": "Nhóm 3",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA027",
+      "name": "Đỗ Anh Duy",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 3",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA028",
+      "name": "Đào Mai Anh",
+      "role": "Chiến sĩ",
+      "department": "Dạy học",
+      "fundraising": "Nhóm 3",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA029",
+      "name": "Nguyễn Ngọc Ánh Dương",
+      "role": "Chiến sĩ",
+      "department": "Dạy học",
+      "fundraising": "Nhóm 3",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA030",
+      "name": "Lê Phạm Hồng Thắm",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 3",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA031",
+      "name": "Phan Nguyễn Quỳnh Anh",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 3",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA032",
+      "name": "Phạm Hoàng Khánh Hưng",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 3",
+      "fundraising_position": "Trưởng nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA033",
+      "name": "Nguyễn Vịnh Nghi",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 3",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA034",
+      "name": "Vũ Thị Mai Linh",
+      "role": "Chiến sĩ",
+      "department": "Hậu cần",
+      "fundraising": "Nhóm 3",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA035",
+      "name": "Trần Hoàng Diễm Thy",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 3",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+
+    {
+      "id": "XNA036",
+      "name": "Kiều Vũ Khánh Xuân",
+      "role": "Chiến sĩ",
+      "department": "Dạy học",
+      "fundraising": "Nhóm 4",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA037",
+      "name": "Trần Minh Hoàng",
+      "role": "Chiến sĩ",
+      "department": "Hậu cần",
+      "fundraising": "Nhóm 4",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA038",
+      "name": "Lê Thanh Bình",
+      "role": "Chiến sĩ",
+      "department": "Hậu cần",
+      "fundraising": "Nhóm 4",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA039",
+      "name": "Lê Thanh Thảo",
+      "role": "Chiến sĩ",
+      "department": "Truyền thông",
+      "fundraising": "Nhóm 4",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA040",
+      "name": "Ngô Phương Lan",
+      "role": "Chiến sĩ",
+      "department": "Dạy học",
+      "fundraising": "Nhóm 4",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA041",
+      "name": "Phạm Minh Tâm",
+      "role": "Chiến sĩ",
+      "department": "Hậu cần",
+      "fundraising": "Nhóm 4",
+      "fundraising_position": "Trưởng nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA042",
+      "name": "Trần Gia Khiêm",
+      "role": "Chiến sĩ",
+      "department": "Dạy học",
+      "fundraising": "Nhóm 4",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA043",
+      "name": "Bùi Mỹ Anh",
+      "role": "Chiến sĩ",
+      "department": "Văn nghệ",
+      "fundraising": "Nhóm 4",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA044",
+      "name": "Nguyễn Hoàng Mai",
+      "role": "Chiến sĩ",
+      "department": "Hậu cần",
+      "fundraising": "Nhóm 4",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Thành viên ban"
+    },
+    {
+      "id": "XNA045",
+      "name": "Nguyễn Thị Bình An",
+      "role": "Chiến sĩ",
+      "department": "Dạy học",
+      "fundraising": "Nhóm 4",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
       "department_position": "Thành viên ban"
     }
   ]
 }
+
+
+
+Kiểm tra trước khi đăng
+Mã chiến sĩ cũ
