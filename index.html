@@ -913,12 +913,77 @@
       const container = document.getElementById("groupMembers");
       container.replaceChildren();
 
-      const groupMembers = soldiers.filter(person =>
+      let groupMembers = soldiers.filter(person =>
         getGroup(person) === group
       );
 
+      // THỨ TỰ THÀNH VIÊN CỦA TỪNG NHÓM GÂY QUỸ
+      // Sắp xếp theo danh sách đã chốt, sau đó đưa trưởng nhóm lên đầu.
+
+      const groupKey = normalizeName(group);
+
+      const groupOrders = {
+        "nhom 1": [
+          "Tống Thùy Linh",
+          "Lưu Vĩ Hùng",
+          "Lê Gia Nghĩa",
+          "Trần Hoàng Duy Bảo",
+          "Nguyễn Tiểu Bình",
+          "Dương Ngọc Đức",
+          "Lê Thục Nhật Đoan",
+          "Đặng Phương Anh",
+          "Phan Ngọc Phương Vy",
+          "Trần Thái Sơn"
+        ],
+
+        "nhom 2": [
+          "Phạm Tống Phương Linh",
+          "Đỗ Tuấn Đạt",
+          "Đặng Hữu Nguyên",
+          "Nguyễn Trọng Văn",
+          "Nguyễn Hoàng Trúc Linh",
+          "Lương Trà My",
+          "Lê Bảo Phúc",
+          "Nguyễn Đoàn Thùy Nữ",
+          "Đỗ Nguyễn Gia Hân",
+          "Hồ Nguyễn Thảo Nghi"
+        ],
+
+        "nhom 3": [
+          "Nguyễn Thị Như Ý",
+          "Đỗ Anh Duy",
+          "Đào Mai Anh",
+          "Nguyễn Ngọc Ánh Dương",
+          "Phan Nguyễn Quỳnh Anh",
+          "Phạm Hoàng Khánh Hưng",
+          "Lê Phạm Hồng Thắm",
+          "Nguyễn Vịnh Nghi",
+          "Vũ Thị Mai Linh",
+          "Trần Hoàng Diễm Thy"
+        ],
+
+        "nhom 4": [
+          "Kiều Vũ Khánh Xuân",
+          "Lê Thanh Bình",
+          "Trần Minh Hoàng",
+          "Lê Thanh Thảo",
+          "Ngô Phương Lan",
+          "Phạm Minh Tâm",
+          "Trần Gia Khiêm",
+          "Nguyễn Thị Bình An",
+          "Bùi Mỹ Anh",
+          "Nguyễn Hoàng Mai"
+        ]
+      };
+
+      const orderedNames = groupOrders[groupKey];
+
+      if (orderedNames) {
+        groupMembers = sortByNameOrder(groupMembers, orderedNames);
+      }
+
       // ĐƯA TRƯỞNG NHÓM GÂY QUỸ LÊN ĐẦU
-      // CÁC THÀNH VIÊN CÒN LẠI GIỮ NGUYÊN THỨ TỰ
+      // Các thành viên còn lại vẫn giữ nguyên thứ tự đã chốt.
 
       groupMembers.sort((a, b) => {
         const aIsLeader = normalizeName(a.fundraising_position)
