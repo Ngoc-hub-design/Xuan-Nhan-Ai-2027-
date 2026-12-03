@@ -408,6 +408,15 @@
       "fundraising": "Nhóm 4",
       "fundraising_position": "Thành viên nhóm gây quỹ",
       "department_position": "Thành viên ban"
+    },
+      {
+      "id": "XNA046",
+      "name": "Phùng Nguyễn Uyên Chi",
+      "role": "",
+      "department": "",
+      "fundraising": "Vượt KPI",
+      "fundraising_position": "Thành viên nhóm gây quỹ",
+      "department_position": "Chỉ đaọ"
     }
   ]
 }
