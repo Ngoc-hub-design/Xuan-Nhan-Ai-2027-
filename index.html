@@ -243,8 +243,6 @@
       border-bottom:none;
     }
 
-    /* DÒNG TÊN VÀ TAG CHỨC VỤ */
-
     .member-name-row {
       display:flex;
       align-items:center;
@@ -257,8 +255,6 @@
       font-size:17px;
       font-weight:800;
     }
-
-    /* TAG CHỨC VỤ */
 
     .role-tag {
       display:inline-flex;
@@ -273,15 +269,11 @@
       white-space:nowrap;
     }
 
-    /* TRƯỞNG BAN */
-
     .role-tag-leader {
       color:#9b244b;
       background:#ffe0eb;
       border:1px solid #e99ab5;
     }
-
-    /* TRƯỞNG NHÓM GÂY QUỸ */
 
     .role-tag-fundraising {
       color:#895315;
@@ -289,15 +281,11 @@
       border:1px solid #e6c16d;
     }
 
-    /* PHÓ BAN */
-
     .role-tag-deputy {
       color:#8b4770;
       background:#f7e5f2;
       border:1px solid #d9a9cb;
     }
-
-    /* PHỤ TRÁCH BAN */
 
     .role-tag-in-charge {
       color:#805b16;
@@ -443,7 +431,7 @@
 
         <p>
           Lời đầu tiên, Ban Chỉ huy cảm ơn bạn vì đã chọn đồng hành
-         cùng chúng mình trong mùa xuân lần này 🌸<br>
+          cùng chúng mình trong mùa xuân lần này 🌸<br>
           Cùng mở lời chào và khám phá vị trí của bạn trong đội hình nhé!
         </p>
 
@@ -828,8 +816,6 @@
       const item = document.createElement("div");
       item.className = "member-item";
 
-      // DÒNG TÊN VÀ TAG CHỨC VỤ
-
       const nameRow = document.createElement("div");
       nameRow.className = "member-name-row";
 
@@ -860,8 +846,6 @@
         tagClass = "role-tag-deputy";
       }
 
-      // TẠO TAG NẾU CÓ CHỨC VỤ
-
       if (tagText) {
         const tag = document.createElement("span");
         tag.className = "role-tag " + tagClass;
@@ -870,13 +854,9 @@
         nameRow.appendChild(tag);
       }
 
-      // THÔNG TIN CHỨC VỤ BÊN DƯỚI TÊN
-
       const detail = document.createElement("div");
       detail.className = "member-detail";
       detail.textContent = position;
-
-      // MÃ CHIẾN SĨ
 
       const code = document.createElement("div");
       code.className = "member-code";
@@ -887,6 +867,40 @@
       item.appendChild(code);
 
       return item;
+    }
+
+    // CHUẨN HÓA TÊN ĐỂ SO SÁNH
+
+    function normalizeName(value) {
+      return String(value || "")
+        .trim()
+        .toLocaleLowerCase("vi")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
+    }
+
+    // SẮP XẾP DANH SÁCH THEO THỨ TỰ ĐÃ CHỐT
+
+    function sortByNameOrder(list, orderedNames) {
+      const order = new Map(
+        orderedNames.map((name, index) => [normalizeName(name), index])
+      );
+
+      return list
+        .map((person, originalIndex) => ({ person, originalIndex }))
+        .sort((a, b) => {
+          const aOrder = order.has(normalizeName(a.person.name))
+            ? order.get(normalizeName(a.person.name))
+            : Number.MAX_SAFE_INTEGER;
+
+          const bOrder = order.has(normalizeName(b.person.name))
+            ? order.get(normalizeName(b.person.name))
+            : Number.MAX_SAFE_INTEGER;
+
+          return aOrder - bOrder || a.originalIndex - b.originalIndex;
+        })
+        .map(item => item.person);
     }
 
     // HIỂN THỊ DANH SÁCH NHÓM GÂY QUỸ
@@ -902,6 +916,19 @@
       const groupMembers = soldiers.filter(person =>
         getGroup(person) === group
       );
+
+      // ĐƯA TRƯỞNG NHÓM GÂY QUỸ LÊN ĐẦU
+      // CÁC THÀNH VIÊN CÒN LẠI GIỮ NGUYÊN THỨ TỰ
+
+      groupMembers.sort((a, b) => {
+        const aIsLeader = normalizeName(a.fundraising_position)
+          .includes("truong nhom gay quy");
+
+        const bIsLeader = normalizeName(b.fundraising_position)
+          .includes("truong nhom gay quy");
+
+        return Number(bIsLeader) - Number(aIsLeader);
+      });
 
       if (groupMembers.length === 0) {
         const message = document.createElement("div");
@@ -919,7 +946,7 @@
       });
     }
 
-    // HIỂN THỊ DANH SÁCH BAN HOẠT ĐỘNG
+    // HIỂN THỊ DANH SÁCH BAN HOẠT ĐỘNG THEO THỨ TỰ ĐÃ CHỐT
 
     function renderDepartmentMembers() {
       const department = getDepartment(currentSoldier);
@@ -930,9 +957,80 @@
       const container = document.getElementById("departmentMembers");
       container.replaceChildren();
 
-      const departmentMembers = soldiers.filter(person =>
+      let departmentMembers = soldiers.filter(person =>
         getDepartment(person) === department
       );
+
+      const departmentKey = normalizeName(department).replace(/^ban\s+/, "");
+
+      // THỨ TỰ THÀNH VIÊN CỦA TỪNG BAN
+
+      const departmentOrders = {
+        "day hoc": [
+          "Võ Đình Diệu Hằng",
+          "Nguyễn Hoàng Trúc Linh",
+          "Kiều Vũ Khánh Xuân",
+          "Đỗ Tuấn Đạt",
+          "Đặng Hữu Nguyên",
+          "Nguyễn Đoàn Thùy Nữ",
+          "Ngô Phương Lan",
+          "Trần Gia Khiêm",
+          "Nguyễn Thị Bình An",
+          "Đỗ Nguyễn Gia Hân",
+          "Đào Mai Anh",
+          "Nguyễn Ngọc Ánh Dương"
+        ],
+
+        "hau can": [
+          "Ông Nguyễn Nhựt Huy",
+          "Lê Bảo Phúc",
+          "Phạm Tống Phương Linh",
+          "Lê Thanh Bình",
+          "Trần Minh Hoàng",
+          "Trần Hoàng Duy Bảo",
+          "Phạm Minh Tâm",
+          "Vũ Thị Mai Linh",
+          "Trần Thái Sơn",
+          "Nguyễn Hoàng Mai"
+        ],
+
+        "truyen thong": [
+          "Đặng Nhã Quyên",
+          "Nguyễn Tiểu Bình",
+          "Nguyễn Thị Như Ý",
+          "Lưu Vĩ Hùng",
+          "Dương Ngọc Đức",
+          "Lương Trà My",
+          "Lê Thanh Thảo",
+          "Đặng Phương Anh"
+        ],
+
+        "van nghe": [
+          "Nguyễn Hoài Bảo Ngọc",
+          "Lê Gia Nghĩa",
+          "Trần Hoàng Diễm Thy",
+          "Tống Thùy Linh",
+          "Nguyễn Trọng Văn",
+          "Đỗ Anh Duy",
+          "Lê Thục Nhật Đoan",
+          "Phan Nguyễn Quỳnh Anh",
+          "Phạm Hoàng Khánh Hưng",
+          "Lê Phạm Hồng Thắm",
+          "Bùi Mỹ Anh",
+          "Phan Ngọc Phương Vy",
+          "Hồ Nguyễn Thảo Nghi",
+          "Nguyễn Vịnh Nghi"
+        ]
+      };
+
+      const orderedNames = departmentOrders[departmentKey];
+
+      if (orderedNames) {
+        departmentMembers = sortByNameOrder(
+          departmentMembers,
+          orderedNames
+        );
+      }
 
       if (departmentMembers.length === 0) {
         const message = document.createElement("div");
